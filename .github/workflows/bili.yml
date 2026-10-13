@@ -30,6 +30,7 @@ jobs:
         env:
           MULTI: ${{ secrets.MULTI }}
           PUSH: ${{ secrets.PUSH  }}
+          QY_BOT: ${{ secrets.QY_BOT }}
           BILIBILI_COOKIE: ${{ secrets.BILIBILI_COOKIE  }}
           EMAIL_SMTP_SERVER: ${{ secrets.EMAIL_SMTP_SERVER }}
           EMAIL_SMTP_PORT: ${{ secrets.EMAIL_SMTP_PORT }}
