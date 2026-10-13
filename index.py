@@ -2,6 +2,7 @@ import json
 import sys , os
 import time
 from push.tools.tools import failed, handler, info, success
+import requests
 
 
 base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -15,6 +16,17 @@ from logging import handlers
 
 log = None
 
+def send_qywx_bot(res):
+    url = os.getenv("QY_BOT", "").strip()
+    if not url:
+        return 
+    sned_data = {
+        "msgtype": "text",
+        "text": {
+            "content": str(res)
+        }
+    }
+    requests.post(url, data=json.dumps(sned_data))
 
 
 
@@ -76,6 +88,7 @@ def bilibiliJob(*args):
         res = obj.start()
         info(f"[{obj.uid}] bilibili任务执行结果：{res}")
         if res:
+            send_qywx_bot(str(res))
             pushMessage(res, push_together)
             # 收集原始数据用于邮件通知
             if hasattr(obj, '_raw_result'):
