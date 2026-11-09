@@ -21,9 +21,9 @@ def send_qywx_bot(res):
     if not url:
         return 
     sned_data = {
-        "msgtype": "text",
-        "text": {
-            "content": str(res)
+        "msg_type": "text",
+        "content": {
+            "text": str(res)
         }
     }
     requests.post(url, data=json.dumps(sned_data))
