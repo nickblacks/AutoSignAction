@@ -83,8 +83,8 @@ class WorkWechatRobot(Push):
             self.url,
             params={"key": self.key},
             json={
-                "msgtype": msgtype,
-                msgtype: {"content": f"{title}\n{msg}"},
+                "msg_type": msgtype,
+                "content": {"text": f"{title}\n{msg}"},
             },
         ).json()
 
